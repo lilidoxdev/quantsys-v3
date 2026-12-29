@@ -1,0 +1,36 @@
+name: bot
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bot
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python bot.py
+        env:
+          QUANTSYS_TELEGRAM_BOT_TOKEN: ${{ secrets.QUANTSYS_TELEGRAM_BOT_TOKEN }}
+          QUANTSYS_TELEGRAM_CHAT_ID: ${{ secrets.QUANTSYS_TELEGRAM_CHAT_ID }}
+      - name: Sauvegarde
+        run: |
+          git config user.name "quantsys-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .
+          git diff --cached --quiet && exit 0
+          git commit -qm "passage $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git push -q && exit 0; git pull -q --rebase; done
+          exit 1
