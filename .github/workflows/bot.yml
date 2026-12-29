@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "23 */2 * * *"
   workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai complet sur un compte neuf, sans toucher au vrai suivi"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -21,11 +26,17 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: python bot.py
+      - if: ${{ inputs.essai }}
+        run: |
+          mkdir /tmp/essai
+          python -c "import sys, bot, pathlib; sys.exit(bot.main(pathlib.Path('/tmp/essai')))"
+      - if: ${{ !inputs.essai }}
+        run: python bot.py
         env:
           QUANTSYS_TELEGRAM_BOT_TOKEN: ${{ secrets.QUANTSYS_TELEGRAM_BOT_TOKEN }}
           QUANTSYS_TELEGRAM_CHAT_ID: ${{ secrets.QUANTSYS_TELEGRAM_CHAT_ID }}
       - name: Sauvegarde
+        if: ${{ !inputs.essai }}
         run: |
           git config user.name "quantsys-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
