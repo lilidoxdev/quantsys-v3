@@ -1,157 +1,157 @@
 {
- "cash": 9994.430769477947,
+ "cash": 9994.526030829884,
  "positions": {
   "ADA-USDT-SWAP": {
    "qty": -2960.0,
    "entry": 0.12223885,
-   "mark": 0.1223,
+   "mark": 0.1222,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "AKE-USDT-SWAP": {
    "qty": -268300.0,
    "entry": 0.00038510735,
-   "mark": 0.0003855,
+   "mark": 0.0003858,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "ANTHROPIC-USDT-SWAP": {
    "qty": 2.334,
    "entry": 151.45568999999998,
-   "mark": 151.41,
+   "mark": 151.48,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "ARB-USDT-SWAP": {
    "qty": -2416.0,
    "entry": 0.09428283500000001,
-   "mark": 0.09433,
+   "mark": 0.09417,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "AVAX-USDT-SWAP": {
    "qty": -64.8,
    "entry": 5.503247000000001,
-   "mark": 5.506,
+   "mark": 5.504,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "BCH-USDT-SWAP": {
    "qty": -0.15000000000000002,
    "entry": 178.94048500000002,
-   "mark": 179.01,
+   "mark": 178.88,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "BTW-USDT-SWAP": {
    "qty": -186.0,
    "entry": 0.42158910000000005,
-   "mark": 0.4215,
+   "mark": 0.4274,
    "opened": 1798577309494,
-   "funded": 1798577309494
+   "funded": 1798578000000
   },
   "CL-USDT-SWAP": {
    "qty": -4.6000000000000005,
    "entry": 78.84056,
-   "mark": 78.86,
+   "mark": 78.84,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "DOGE-USDT-SWAP": {
    "qty": -3100.0,
    "entry": 0.046136920000000005,
-   "mark": 0.04617,
+   "mark": 0.04613,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "ENA-USDT-SWAP": {
    "qty": 2220.0,
    "entry": 0.11683838999999999,
-   "mark": 0.11679,
+   "mark": 0.1167,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "FIL-USDT-SWAP": {
    "qty": -214.10000000000002,
    "entry": 0.42878550000000004,
-   "mark": 0.429,
+   "mark": 0.4281,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "GOOGL-USDT-SWAP": {
    "qty": 2.41,
    "entry": 286.052955,
-   "mark": 285.9,
+   "mark": 285.88,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "HYPE-USDT-SWAP": {
    "qty": 6.9,
    "entry": 64.44420600000001,
-   "mark": 64.412,
+   "mark": 64.419,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "INIT-USDT-SWAP": {
    "qty": 330.0,
    "entry": 0.23139564,
-   "mark": 0.2313,
+   "mark": 0.23172,
    "opened": 1798577309494,
-   "funded": 1798577309494
+   "funded": 1798578000000
   },
   "INTC-USDT-SWAP": {
    "qty": -0.6000000000000001,
    "entry": 57.521225,
-   "mark": 57.55,
+   "mark": 57.51,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "KORU-USDT-SWAP": {
    "qty": -8.18,
    "entry": 5.998999,
-   "mark": 6.004,
+   "mark": 6.001,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "LIT-USDT-SWAP": {
    "qty": 64.0,
    "entry": 2.2039014,
-   "mark": 2.2074,
+   "mark": 2.1967,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "LTC-USDT-SWAP": {
    "qty": -2.4000000000000004,
    "entry": 39.660160000000005,
-   "mark": 39.68,
+   "mark": 39.66,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "MINIMAX-USDT-SWAP": {
    "qty": 5.4,
    "entry": 29.094539999999995,
-   "mark": 29.08,
+   "mark": 29.04,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "NEAR-USDT-SWAP": {
    "qty": -211.0,
    "entry": 2.2548719999999998,
-   "mark": 2.257,
+   "mark": 2.254,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "O-USDT-SWAP": {
    "qty": -650.0,
    "entry": 0.1461269,
-   "mark": 0.1463,
+   "mark": 0.1468,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "OKB-USDT-SWAP": {
    "qty": 1.18,
    "entry": 86.62329,
-   "mark": 86.56,
+   "mark": 86.6,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
@@ -165,119 +165,119 @@
   "QQQ-USDT-SWAP": {
    "qty": 1.23,
    "entry": 675.4775699999999,
-   "mark": 675.13,
+   "mark": 675.04,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "RIVER-USDT-SWAP": {
    "qty": 56.1,
    "entry": 1.6350171,
-   "mark": 1.6365,
+   "mark": 1.6348,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "SKHY-USDT-SWAP": {
    "qty": -2.18,
    "entry": 117.46124,
-   "mark": 117.53,
+   "mark": 117.49,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "SKHYNIX-USDT-SWAP": {
    "qty": -0.313,
    "entry": 841.47905,
-   "mark": 841.9,
+   "mark": 841.6,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "SNDK-USDT-SWAP": {
    "qty": -0.864,
    "entry": 86.366795,
-   "mark": 86.44,
+   "mark": 86.37,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "SOXS-USDT-SWAP": {
    "qty": -1.2000000000000002,
    "entry": 38.230875000000005,
-   "mark": 38.25,
+   "mark": 38.29,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "SPCX-USDT-SWAP": {
    "qty": 4.21,
    "entry": 154.8774,
-   "mark": 154.78,
+   "mark": 154.81,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "STRK-USDT-SWAP": {
    "qty": 1411.0,
    "entry": 0.05836916999999999,
-   "mark": 0.05852,
+   "mark": 0.05847,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "SUI-USDT-SWAP": {
    "qty": -756.0,
    "entry": 0.5465266,
-   "mark": 0.5468,
+   "mark": 0.5466,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "TAO-USDT-SWAP": {
    "qty": 1.12,
    "entry": 175.577745,
-   "mark": 175.47,
+   "mark": 175.54,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "TQQQ-USDT-SWAP": {
    "qty": 2.5,
    "entry": 53.04651,
-   "mark": 53.01,
+   "mark": 53.0,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "TRUMP-USDT-SWAP": {
    "qty": -234.10000000000002,
    "entry": 0.7548224,
-   "mark": 0.7552,
+   "mark": 0.7541,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "TSLA-USDT-SWAP": {
    "qty": 0.33,
    "entry": 384.962385,
-   "mark": 384.75,
+   "mark": 384.72,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "UNI-USDT-SWAP": {
    "qty": 16.0,
    "entry": 4.5272625,
-   "mark": 4.524,
+   "mark": 4.519,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "UNITREE-USDT-SWAP": {
    "qty": -3.86,
    "entry": 101.839055,
-   "mark": 101.9,
+   "mark": 101.91,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "VVV-USDT-SWAP": {
    "qty": 6.5,
    "entry": 36.2851335,
-   "mark": 36.265,
+   "mark": 36.216,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "WLD-USDT-SWAP": {
    "qty": 469.0,
    "entry": 0.23721855,
-   "mark": 0.237,
+   "mark": 0.2369,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
@@ -291,43 +291,43 @@
   "XAU-USDT-SWAP": {
    "qty": -0.28,
    "entry": 3550.224,
-   "mark": 3552.0,
+   "mark": 3550.8,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "ZEC-USDT-SWAP": {
    "qty": 0.1,
    "entry": 859.4395049999999,
-   "mark": 859.02,
+   "mark": 858.04,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "ZHIPU-USDT-SWAP": {
    "qty": -0.61,
    "entry": 50.864555,
-   "mark": 50.89,
+   "mark": 50.85,
    "opened": 1798577309494,
    "funded": 1798577309494
   },
   "ZHONGJI-USDT-SWAP": {
    "qty": -7.67,
    "entry": 55.822075000000005,
-   "mark": 55.86,
+   "mark": 55.85,
    "opened": 1798577309494,
    "funded": 1798577309494
   }
  },
  "peak": 10000.0,
  "start": 1798577309494,
- "last_run": 1798577332716,
+ "last_run": 1798581121472,
  "last_signal": 1798502400000,
  "halted": false,
  "dd_alert": false,
  "fees": 5.5692305220475005,
- "funding": 0.0,
+ "funding": 0.09526135193612334,
  "realized": 0.0,
  "n_trades": 45,
  "btc0": 48013.0,
- "btc": 48011.6,
+ "btc": 48008.7,
  "universe": 60
 }
