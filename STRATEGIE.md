@@ -24,3 +24,21 @@
 - Teste sur Binance, execute en paper sur OKX : l'univers n'est pas identique.
 
 Lancer a la main : `pip install -r requirements.txt` puis `python bot.py`. Tests : `python -m pytest tests -q`.
+
+## Ameliorations testees le 31/12/2026
+
+Memes donnees et memes frais (15 points de base) que plus haut. Sharpe 2021-2026 ; reference : 0,57.
+
+| Piste | Sharpe | Decision |
+|---|---|---|
+| Tendance seule | 0,44 | non |
+| Force relative seule | 0,28 | non |
+| Canaux de Donchian (Zarattini et al., version adaptee) | 0,32 | non |
+| Momentum corrige du marche | 0,06 | non |
+| Tendance 70 % achat / 30 % vente | 0,50 | non |
+| Ajout de 20 % de portage (funding) | 0,66 | a surveiller : ecart non significatif, +1 % au lieu de +6 % sur les 3 derniers mois |
+| Risque 25 % au lieu de 15 % | 0,56 | non : pire baisse -33 % |
+| Risque 35 % au lieu de 15 % | 0,53 | non : pire baisse -46 % |
+| Tendance 4 h avec stop suiveur (inspiree d'AdaptiveTrend) | - | non : les 6 reglages perdent apres frais depuis 2024 |
+
+Scripts : `research/s4.py`, `s5.py`, `s6.py`. Le modele n'est donc pas change. Corrections du bot : sortie des contrats dont le retrait est annonce, passages demandes toutes les 30 minutes au lieu de 2 h.

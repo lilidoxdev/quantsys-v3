@@ -20,7 +20,8 @@ class Fake:
         r = g.normal(drift, 0.04, (days, n)) + np.linspace(-0.01, 0.01, n)
         idx = [D0 - (days - 1 - i) * bot.DAY for i in range(days)]
         self.C = pd.DataFrame(100 * np.exp(r.cumsum(0)), idx, self.names)
-        self.susp, self.gone, self.fund, self.mult, self.calls = set(), set(), 0.0, {}, 0
+        self.noticed = set()
+        self.leave, self.susp, self.gone, self.fund, self.mult, self.calls = set(), set(), set(), 0.0, {}, 0
 
     def market(self):
         mk = {}
@@ -28,12 +29,15 @@ class Fake:
             if s in self.gone | self.susp:
                 continue
             p = self.C[s].iloc[-1] * self.mult.get(s, 1)
-            mk[s] = dict(bid=p * .9999, ask=p * 1.0001, mid=p, vol=1e8, lot=1e-6)
+            mk[s] = dict(bid=p * .9999, ask=p * 1.0001, mid=p, vol=1e8, lot=1e-6, leaving=s in self.leave)
         return mk, set(self.names) - self.gone
 
     def history(self, insts):
         self.calls += 1
         return self.C[insts], self.C[insts] * 0 + 1e8
+
+    def notices(self, insts):
+        return self.noticed & set(insts)
 
     def funding(self, inst, since, until):
         return self.fund, until
@@ -128,3 +132,30 @@ def test_wide_spread_flip_only_closes():
     bot.fill(st, "X", 10, 100, 0, "t", tr)
     bot.rebalance(st, {"X": -0.1}, {"X": dict(bid=98, ask=102, mid=100, lot=1e-6)}, 0, tr)
     assert "X" not in st["positions"]
+
+
+def test_announced_delisting_is_sold_and_not_rebought():
+    ex, st, _ = opened()
+    s = next(i for i in st["positions"] if i != "BTC-USDT-SWAP"); ex.leave.add(s)
+    tr = bot.step(st, ex, D0 + 9_000_000)
+    assert s not in st["positions"] and [t["why"] for t in tr] == ["retrait annonce"]
+    st["last_signal"] = 0
+    bot.step(st, ex, D0 + 9_500_000)
+    assert s not in st["positions"] and st["positions"]
+
+
+def test_delisting_titles(monkeypatch):
+    now = str(int(bot.time.time() * 1000))
+    d = [dict(title=t, pTime=p) for t, p in [("OKX to delist perpetual futures for INITUSDT", now),
+         ("OKX to delist perpetual futures for AAUSDT, BBUSDT and CCUSDT", now), ("OKX to delist X spot trading pairs", now),
+         ("OKX to delist perpetual futures for OLDUSDT", "1")]]
+    ex = bot.Okx(); monkeypatch.setattr(ex, "get", lambda *a, **k: [dict(details=d)])
+    assert ex.leaving() == {f"{c}-USDT-SWAP" for c in ("INIT", "AA", "BB", "CC")}
+
+
+def test_notice_page_excludes_contract():
+    ex, st, _ = opened()
+    s = next(i for i in st["positions"] if i != "BTC-USDT-SWAP"); ex.noticed.add(s)
+    st["last_signal"] = 0
+    bot.step(st, ex, D0 + 9_500_000)
+    assert s not in st["positions"] and st["positions"]

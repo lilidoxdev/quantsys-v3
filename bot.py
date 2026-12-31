@@ -7,6 +7,7 @@ Un passage manque n'est jamais rattrape : on applique le signal du jour aux prix
 import csv
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -61,6 +62,7 @@ class Okx:
         listed = self.get("public/instruments", instType="SWAP")
         marks = {x["instId"]: float(x["markPx"]) for x in self.get("public/mark-price", instType="SWAP") if x["markPx"]}
         inst = {x["instId"]: x for x in listed if x["settleCcy"] == "USDT" and x["ctType"] == "linear" and x["state"] == "live"}
+        leaving = self.leaving()
         out = {}
         for t in self.get("market/tickers", instType="SWAP"):
             x = inst.get(t["instId"])
@@ -72,10 +74,49 @@ class Okx:
                 continue                              # carnet vide ou aberrant
             unit = float(x["ctVal"]) * float(x["ctMult"] or 1)
             out[t["instId"]] = dict(bid=bid, ask=ask, mid=mark,
-                                    vol=float(t["volCcy24h"] or 0) * last, lot=float(x["lotSz"]) * unit)
+                                    vol=float(t["volCcy24h"] or 0) * last, lot=float(x["lotSz"]) * unit,
+                                    leaving=bool(x.get("expTime")) or t["instId"] in leaving)
         if len(out) < 100 or "BTC-USDT-SWAP" not in out:
             raise DataError(f"marche OKX incomplet ({len(out)} contrats)")
         return out, {x["instId"] for x in listed}      # suspendu != retire
+
+    def leaving(self):
+        """Contrats dont OKX a annonce le retrait depuis moins de 21 jours."""
+        try:
+            pages = self.get("support/announcements", annType="announcements-delistings", page=1)
+            recent = [a["title"] for p in pages for a in p["details"]
+                      if int(a["pTime"]) > (time.time() - 21 * 86400) * 1000]
+        except (DataError, KeyError, ValueError) as e:  # info d'appoint : ne bloque pas le passage
+            print("annonces de retrait indisponibles :", e)
+            return set()
+        return {f"{c}-USDT-SWAP" for t in recent if "delist" in t.lower() and "perpetual" in t.lower()
+                for c in re.findall(r"\b([A-Z0-9]+?)USDT\b", t)}
+
+    def notice(self, inst):
+        """True si la page d'annonce de retrait du contrat date de moins de 21 jours, None si illisible.
+
+        Verifie en plus du flux d'annonces, qui avait omis INIT le 28/12/2026.
+        """
+        url = f"https://www.okx.com/help/okx-to-delist-perpetual-futures-for-{inst.split('-')[0].lower()}usdt"
+        try:
+            r = self.s.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+        except requests.RequestException:
+            return None
+        if r.status_code == 404:
+            return False
+        d = re.search(r'"datePublished":"(\d{4}-\d\d-\d\d)', r.text) if r.status_code == 200 else None
+        if not d:
+            return None
+        t = datetime.strptime(d[1], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
+        return time.time() - t < 21 * 86400
+
+    def notices(self, insts):
+        with ThreadPoolExecutor(4) as ex:
+            res = dict(zip(insts, ex.map(self.notice, insts)))
+        unknown = sum(v is None for v in res.values())
+        if unknown:
+            print(f"annonces de retrait illisibles pour {unknown} contrats sur {len(res)}")
+        return {i for i, v in res.items() if v}
 
     def candles(self, inst):
         rows = self.get("market/candles", instId=inst, bar="1Dutc", limit=300)
@@ -175,6 +216,8 @@ def step(st, ex, now, log=print):
         elif inst not in live:                        # contrat retire de la cote
             px = p["mark"] * (1 - DELIST_PENALTY if p["qty"] > 0 else 1 + DELIST_PENALTY)
             fill(st, inst, -p["qty"], px, now, "contrat retire", trades)
+        if inst in mk and mk[inst].get("leaving"):    # retrait annonce : sortir avant
+            fill(st, inst, -p["qty"], price(mk[inst], -p["qty"]), now, "retrait annonce", trades)
     st["last_run"] = now
     eq = equity(st)
     st["peak"] = max(st["peak"], eq)
@@ -189,7 +232,7 @@ def step(st, ex, now, log=print):
             if inst in mk:
                 fill(st, inst, -p["qty"], price(mk[inst], -p["qty"]), now, "coupe-circuit", trades)
     elif st["last_signal"] < today:
-        cand = sorted(i for i, m in mk.items() if i.split("-")[0] not in STABLES
+        cand = sorted(i for i, m in mk.items() if i.split("-")[0] not in STABLES and not m.get("leaving")
                       and (m["vol"] > PREFILTER_VOL or i in st["positions"]))
         C, Q = ex.history(cand)
         held = ["BTC-USDT-SWAP"] + ([i for i in st["positions"] if i in mk] if now - today < DAY / 2 else [])
@@ -202,7 +245,11 @@ def step(st, ex, now, log=print):
             if n < MIN_UNIVERSE:
                 raise DataError(f"univers trop petit ({n})")
             w = core.targets(C, Q, last=1).iloc[-1]
-            rebalance(st, w[w != 0].to_dict(), mk, now, trades)
+            w = w[w != 0].to_dict()
+            for inst in ex.notices(sorted(set(w) | set(st["positions"]))):
+                log("retrait annonce, contrat ecarte :", inst)
+                w.pop(inst, None)
+            rebalance(st, w, mk, now, trades)
             st["last_signal"], st["universe"] = today, n
             log(f"signal du jour : {n} marches, {len(trades)} transactions")
     for inst, p in st["positions"].items():

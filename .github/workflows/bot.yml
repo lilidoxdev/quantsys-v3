@@ -1,7 +1,7 @@
 name: bot
 on:
   schedule:
-    - cron: "23 */2 * * *"
+    - cron: "13,43 * * * *"  # GitHub saute beaucoup de passages : on en demande plus
   workflow_dispatch:
     inputs:
       essai:
